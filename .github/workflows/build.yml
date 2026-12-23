@@ -1,0 +1,25 @@
+name: Build Mod
+on:
+  push:
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: AlgerianWeddingClothes_complete/AlgerianWeddingClothes
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: algerianweddingclothes-jar
+          path: AlgerianWeddingClothes_complete/AlgerianWeddingClothes/build/libs/*.jar
+
